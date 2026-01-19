@@ -1,0 +1,5 @@
+{
+  "name": "CloudScale Sales Intelligence Dashboard",
+  "description": "An enterprise-grade sales and revenue performance dashboard featuring real-time KPI tracking (GMV, AOV, Contribution Margin), drill-down analytics, and AI-powered insights driven by Gemini.",
+  "requestFramePermissions": []
+}
