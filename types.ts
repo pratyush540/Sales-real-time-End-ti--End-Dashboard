@@ -38,39 +38,33 @@ export interface CategoryData {
   [key: string]: any;
 }
 
-export interface RegionData {
-  region: string;
-  revenue: number;
-  [key: string]: any;
-}
-
-export interface CustomerData {
-  customerId: string;
-  totalSpend: number;
-  orderCount: number;
-  avgOrderValue: number;
-  lastPurchaseDate: string;
-  segment: 'VIP' | 'Regular' | 'Occasional' | 'At Risk';
-  [key: string]: any;
-}
-
 export interface InventoryItem {
   sku: string;
   productName: string;
   category: string;
   stockLevel: number;
-  reorderPoint: number;
   unitCost: number;
   status: 'In Stock' | 'Low Stock' | 'Out of Stock';
 }
 
-export interface InventoryNotification {
-  id: string;
-  sku: string;
-  productName: string;
-  type: 'Low Stock' | 'Out of Stock';
-  level: number;
-  timestamp: string;
+export interface CloudConnection {
+  provider: 'Snowflake' | 'AWS' | 'BigQuery';
+  status: 'Connected' | 'Syncing' | 'Disconnected';
+  lastSync: string;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  status: string;
+}
+
+// Added missing types used in DataService
+export interface PincodeDemand {
+  pincode: string;
+  topProduct: string;
+  orderCount: number;
+  revenue: number;
 }
 
 export interface ProductPerformance {
@@ -82,7 +76,6 @@ export interface ProductPerformance {
   conversionRate: number;
   velocity: number;
   status: 'Hot' | 'Stable' | 'Cold';
-  [key: string]: any;
 }
 
 export interface ProductPrediction extends ProductPerformance {
@@ -92,29 +85,11 @@ export interface ProductPrediction extends ProductPerformance {
   recommendation: string;
 }
 
-export interface CloudConnection {
-  provider: 'Snowflake' | 'AWS' | 'BigQuery' | 'None';
-  status: 'Connected' | 'Disconnected' | 'Connecting' | 'Syncing';
-  lastSync?: string;
-  endpoint?: string;
-}
-
-export type OrderStatus = 'Placed' | 'Shipped' | 'Out for Delivery' | 'Delivered' | 'Exception';
-
-export interface OrderTracking {
-  orderId: string;
-  customerName: string;
-  status: OrderStatus;
-  location: string;
-  lastUpdated: string;
-  issueType?: 'Incorrect Address' | 'Gate Code Required' | 'Weather Delay' | 'Customer Unavailable';
-  estimatedDelivery?: string;
-}
-
-export interface PincodeDemand {
-  pincode: string;
-  topProduct: string;
+export interface CustomerData {
+  customerId: string;
+  totalSpend: number;
   orderCount: number;
-  revenue: number;
-  [key: string]: any;
+  avgOrderValue: number;
+  lastPurchaseDate: string;
+  segment: 'At Risk' | 'VIP' | 'Regular' | 'Occasional';
 }

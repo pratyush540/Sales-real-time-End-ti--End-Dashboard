@@ -1,5 +1,5 @@
 
-import { SalesRecord, KPIStats, ChartDataPoint, CategoryData, RegionData, CustomerData, InventoryItem, ProductPerformance, PincodeDemand, ProductPrediction } from '../types';
+import { SalesRecord, KPIStats, ChartDataPoint, CategoryData, CustomerData, InventoryItem, ProductPerformance, PincodeDemand, ProductPrediction } from '../types';
 
 export class DataService {
   private data: SalesRecord[];
@@ -53,6 +53,15 @@ export class DataService {
     return Object.entries(monthlyData).map(([date, vals]) => ({ date, ...vals })).sort((a, b) => a.date.localeCompare(b.date));
   }
 
+  getCategoryDistribution(): CategoryData[] {
+    const cats: Record<string, number> = {};
+    this.data.forEach(r => { 
+      const revenue = (r.quantity * r.unit_price - r.discount - r.returns);
+      cats[r.category] = (cats[r.category] || 0) + revenue; 
+    });
+    return Object.entries(cats).map(([name, value]) => ({ name, value }));
+  }
+
   getPincodeDemand(): PincodeDemand[] {
     const pincodeMap: Record<string, { count: number, revenue: number, products: Record<string, number> }> = {};
     this.data.forEach(r => {
@@ -91,12 +100,6 @@ export class DataService {
       let recommendation = predictionScore > 35 ? "Aggressively increase inventory." : predictionScore > 20 ? "Prepare for demand surge." : "Maintain levels.";
       return { ...p, predictionScore, confidence, projectedGrowth, recommendation };
     }).sort((a, b) => b.predictionScore - a.predictionScore);
-  }
-
-  getCategoryDistribution(): CategoryData[] {
-    const cats: Record<string, number> = {};
-    this.data.forEach(r => { cats[r.category] = (cats[r.category] || 0) + (r.quantity * r.unit_price); });
-    return Object.entries(cats).map(([name, value]) => ({ name, value }));
   }
 
   getTopCustomers(limit: number = 20): CustomerData[] {
